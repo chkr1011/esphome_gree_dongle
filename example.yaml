@@ -1,0 +1,61 @@
+esphome:
+  name: gree-bridge
+  friendly_name: Gree Bridge
+
+esp8266:
+  board: esp12e
+
+# Example UART configuration for Gree AC (4800 8E1)
+uart:
+  id: uart_bus
+  tx_pin: GPIO1
+  rx_pin: GPIO3
+  baud_rate: 4800
+  parity: EVEN
+  stop_bits: 1
+
+# WiFi is required for the UDP protocol
+wifi:
+  ssid: "Your_SSID"
+  password: "Your_Password"
+
+# Enable Home Assistant API
+api:
+
+# Expose configuration options to Home Assistant
+text:
+  - platform: template
+    name: "Gree AES Key"
+    id: gree_aes_key
+    optimistic: true
+    restore_value: true
+    initial_value: "a3K8bx$u98#92Pj"
+    mode: text
+
+  - platform: template
+    name: "Gree Model Name"
+    id: gree_model_name
+    optimistic: true
+    restore_value: true
+    initial_value: "Gree AC"
+    mode: text
+
+# The custom Gree Bridge component
+external_components:
+  - source:
+      type: local
+      path: custom_components
+
+gree_bridge:
+  uart_id: uart_bus
+  aes_key: "a3K8bx$u98#92Pj" # Fallback key
+  aes_key_text: gree_aes_key
+  name_text: gree_model_name
+  model: "gree"
+  mid: "10001"
+  xfan: true
+  health: true
+  quiet: true
+  turbo: true
+  swing_lr: false
+  swing_ud: true
